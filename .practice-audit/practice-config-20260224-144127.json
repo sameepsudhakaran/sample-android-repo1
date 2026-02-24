@@ -1,0 +1,13 @@
+{
+  "project_metadata": {
+    "name": "SampleMobileApp",
+    "type": "android",
+    "git_provider": "github",
+    "bundle_id": "com.example.sampleapp"
+  },
+  "quality_gates": {
+    "lint_level": "strict",
+    "enforce_coverage": true,
+    "min_coverage": 80
+  }
+}

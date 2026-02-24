@@ -1,0 +1,25 @@
+name: Mobile Practice CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  mobile-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Practice Toolkit
+        run: git clone https://x-access-token:${{ secrets.PRACTICE_PAT }}@github.com/sameepsudhakaran/android-practice-toolkit-repo.git .practice-tools
+
+      - name: Apply Practice Standards
+        run: bash .practice-tools/setup-android-practice.sh practice-config.json
+
+      - name: Run Lint
+        run: bash .practice-tools/scripts/run-lint.sh
+
+      - name: Run Tests & Coverage
+        run: bash .practice-tools/scripts/run-test.sh
